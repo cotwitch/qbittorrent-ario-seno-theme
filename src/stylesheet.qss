@@ -1,0 +1,226 @@
+/* qBittorrent 5.2, Qt 6. Tokens such as "window" are filled in by build.py. */
+
+/* Window and toolbar */
+QMainWindow, QDialog, QMessageBox { background: ${window}; }
+QMainWindow > QWidget#centralWidget { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 ${sidebar}, stop:0.98 ${sidebar}, stop:0.9801 ${base}, stop:1 ${base}); border-top: 5px solid ${sidebar}; }
+QMainWindow::separator { background: ${separator}; width: 1px; height: 1px; }
+
+QToolBar { background: ${window}; border: none; spacing: 4px; padding: 11px 8px 13px 8px; qproperty-iconSize: 26px 26px; }
+/* Qt adds 3px to the 26px icon, so this padding makes the buttons 36px squares */
+QToolBar QToolButton { background: transparent; border: none; border-radius: 6px; padding: 4px 3px 3px 4px; margin: 0; color: ${fg}; font-size: 12px; }
+/* The first button starts further from the window edge. A larger left padding on QToolBar would also make the toolbar taller. */
+QToolBar QToolButton[toolTip="Add Torrent File"] { margin-left: 5px; }
+QToolBar QToolButton:hover { background: ${select}; }
+QToolBar QToolButton:pressed, QToolBar QToolButton:checked { background: ${control}; }
+QToolBar QToolButton:disabled { color: ${disabled}; }
+QToolBar QToolButton::menu-indicator { image: none; width: 0; }
+/* Arrow for buttons that do not fit into a narrow window */
+QToolBar QToolButton#qt_toolbar_ext_button { min-width: 1px; max-width: 1px; padding: 0 8px; background: transparent url(:/uitheme/assets/chevron-right.svg) no-repeat center; }
+QToolBar QToolButton#qt_toolbar_ext_button:hover { background-color: ${select}; }
+/* Split button (lock): the right part opens the menu */
+QToolBar QToolButton[popupMode="1"] { padding-right: 23px; }
+QToolBar QToolButton::menu-button { width: 18px; border: none; border-top-right-radius: 6px; border-bottom-right-radius: 6px; background: transparent; }
+QToolBar QToolButton::menu-button:hover { background: ${control}; }
+QToolBar QToolButton::menu-arrow { image: url(:/uitheme/assets/chevron-down.svg); width: 12px; height: 12px; }
+/* "Start" shares its icon with the red "Running" filter, so here it is an arrow button (4 is Qt::RightArrow) with its own image, painted over the red one */
+QToolBar QToolButton[toolTip="Start"] { qproperty-arrowType: 4; }
+QToolBar QToolButton::right-arrow { image: url(:/uitheme/icons/toolbar-start.svg); }
+QToolBar::separator { background: ${separator}; width: 1px; margin: 0 8px; }
+/* On macOS the app replaces separators with 16px spacer widgets */
+QToolBar > .QWidget[minimumWidth="16"] { min-height: 38px; border-right: 1px solid ${separator}; margin-right: 5px; }
+QToolBar > .QWidget[minimumWidth="8"] { min-width: 0; max-width: 0; }
+
+QToolBar QLineEdit { background: ${control}; color: ${fg}; border: 1px solid ${control}; border-radius: 6px; padding: 4px 8px; min-width: 151px; max-width: 151px; placeholder-text-color: ${fg2}; }
+QToolBar QLineEdit:focus { border-color: ${accent}; }
+/* The app lets its filter fields grow with the row. This keeps all of them as high as the one in the toolbar. */
+LineEdit { max-height: 18px; }
+/* "Filter by:" label and combo box, matching the search field */
+QToolBar QLabel { color: ${fg2}; font-size: 13px; padding: 0 2px 0 6px; }
+QToolBar QComboBox { background: ${control}; color: ${fg}; border: 1px solid ${control}; border-radius: 6px; padding: 4px 26px 4px 10px; }
+QToolBar QComboBox:hover { background: ${controlhover}; border-color: ${controlhover}; }
+QToolBar QComboBox:focus { border-color: ${accent}; }
+
+/* Sidebar */
+TransferListFiltersWidget { min-width: 232px; background: ${sidebar}; }
+TransferListFiltersWidget QScrollArea, TransferListFiltersWidget QScrollArea > QWidget,
+TransferListFiltersWidget QScrollArea > QWidget > QWidget { background: ${sidebar}; border: none; }
+TransferListFiltersWidgetItem > QCheckBox { color: ${fg}; font-size: 15px; font-weight: 600; text-transform: none; min-width: 220px; min-height: ${sidehead}; spacing: -203px; }
+TransferListFiltersWidgetItem > QCheckBox::indicator { width: 16px; height: 16px; subcontrol-position: left center; left: 196px; }
+TransferListFiltersWidgetItem > QCheckBox::branch { background: transparent; }
+TransferListFiltersWidgetItem > QCheckBox::branch:open { image: url(:/uitheme/assets/chevron-down-small.svg); }
+TransferListFiltersWidgetItem > QCheckBox::branch:closed { image: url(:/uitheme/assets/chevron-right-small.svg); }
+/* The app sets the icon size itself, so "icon-size" has no effect here. The app also adds half a row below each list: the top padding takes from it. */
+TransferListFiltersWidgetItem QAbstractItemView { background: ${sidebar}; color: ${fg}; border: none; outline: none; padding-top: ${sidetop}; qproperty-iconSize: ${sideicon} ${sideicon}; font-size: 13px; }
+/* Exactly 14 rows and the top padding, without the half row that the app adds */
+StatusFilterWidget { max-height: ${statusmax}; }
+TransferListFiltersWidgetItem QAbstractItemView::item { height: ${side}; padding-left: ${sidepad}; margin-right: 18px; border: none; border-top-right-radius: ${sideradius}; border-bottom-right-radius: ${sideradius}; color: ${fg}; }
+TransferListFiltersWidgetItem QAbstractItemView::item:hover { background: ${sidehover}; }
+TransferListFiltersWidgetItem QAbstractItemView::item:selected { background: ${select}; color: ${fg}; }
+
+/* Shadows under the toolbar and beside the side panel. QSS has no box-shadow: the first one is an image in 4px of padding,
+   the second one is painted by the splitter handle, so it follows the side panel when its width changes. */
+TransferListFiltersWidget > QScrollArea { padding-top: 6px; background: ${sidebar} url(:/uitheme/assets/shadow-down.svg) repeat-x top; }
+QMainWindow QTabWidget > QStackedWidget > QSplitter::handle:horizontal { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 rgba(0, 0, 0, ${shadow}), stop:1 rgba(0, 0, 0, 0)); background-image: url(:/uitheme/assets/shadow-down.svg); background-repeat: repeat-x; background-position: top; }
+
+/* Splitters */
+QSplitter { background: ${base}; }
+QSplitter::handle { background: transparent; }
+QSplitter::handle:horizontal { width: 1px; }
+QSplitter::handle:vertical { height: 5px; }
+
+/* Lists and tables */
+QTreeView, QListView, QTableView { background: ${base}; color: ${fg}; border: none; outline: none; alternate-background-color: ${alternate}; selection-background-color: ${select}; selection-color: ${fg}; }
+QTreeView::item { height: ${row}; border: none; }
+QTreeView::item:hover { background: ${hover}; }
+QTreeView::item:selected { background: ${select}; }
+QListView::item { min-height: ${rowsmall}; border: none; }
+QListView::item:hover { background: ${hover}; }
+QListView::item:selected { background: ${select}; color: ${fg}; }
+TransferListWidget { padding: 0 0 0 6px; background: ${base} url(:/uitheme/assets/shadow-down.svg) repeat-x top; }
+/* The list header paints the toolbar shadow, because macOS does not draw the background image of the list itself. ${headshadow} is 4px of the header height. */
+TransferListWidget QHeaderView { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 ${shadowbase}, stop:${headshadow} ${base}); }
+TransferListWidget QHeaderView::section { min-height: ${listheader}; background: transparent; }
+TransferListWidget QHeaderView::section:hover { background: ${hover}; }
+TransferListWidget::item { padding: 0 4px; }
+QHeaderView { background: ${base}; border: none; }
+QHeaderView::section { background: ${base}; color: ${fg}; border: none; padding: 0 8px; min-height: ${header}; font-size: 11px; font-weight: 400; }
+QHeaderView::section:hover { background: ${hover}; }
+QHeaderView::up-arrow { image: url(:/uitheme/assets/chevron-up.svg); width: 10px; height: 10px; }
+QHeaderView::down-arrow { image: url(:/uitheme/assets/chevron-down.svg); width: 10px; height: 10px; }
+QTreeView::branch { background: transparent; }
+QTreeView::branch:has-children:closed { image: url(:/uitheme/assets/chevron-right.svg); }
+QTreeView::branch:has-children:open { image: url(:/uitheme/assets/chevron-down.svg); }
+QTableCornerButton::section { background: ${base}; border: none; }
+
+/* Progress bars: the unparented one is what the list delegates paint with */
+QProgressBar { background: ${track}; color: ${fg}; border: none; border-radius: 2px; text-align: center; margin: ${barmargin}; }
+QProgressBar::chunk { border-radius: 2px; background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 ${barstart}, stop:1 ${barend}); }
+QProgressBar:disabled { color: ${muted}; }
+QProgressBar::chunk:disabled { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 ${bardimstart}, stop:1 ${bardimend}); }
+QWidget QProgressBar { margin: 0; }
+
+/* Scroll bars */
+QScrollBar { background: transparent; border: none; margin: 0; }
+QScrollBar:horizontal { height: 12px; }
+QScrollBar:vertical { width: 12px; }
+QScrollBar::handle { background: ${scroll}; border-radius: 3px; }
+QScrollBar::handle:hover { background: ${scrollhover}; }
+QScrollBar::handle:horizontal { min-width: 32px; margin: 3px 0; }
+QScrollBar::handle:vertical { min-height: 32px; margin: 0 3px; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; border: none; background: none; }
+QScrollBar::add-page, QScrollBar::sub-page { background: none; }
+QAbstractScrollArea::corner { background: transparent; border: none; }
+
+/* Buttons */
+QPushButton { background: ${control}; color: ${fg}; border: none; border-radius: 5px; padding: 5px 14px; min-height: 16px; }
+QPushButton:hover { background: ${controlhover}; }
+QPushButton:pressed, QPushButton:checked { background: ${select}; }
+QPushButton:default { background: ${accent}; color: ${onaccent}; }
+QPushButton:default:hover { background: ${accenthover}; }
+QPushButton:disabled { background: ${field}; color: ${disabled}; }
+QPushButton:focus { border: 2px solid ${focus}; padding: 3px 12px; }
+QPushButton:default:focus { border-color: ${fg}; }
+QPushButton::menu-indicator { image: url(:/uitheme/assets/chevron-down.svg); width: 12px; height: 12px; subcontrol-position: right center; right: 4px; }
+QToolButton { background: transparent; color: ${fg}; border: none; border-radius: 4px; padding: 3px; }
+QToolButton:hover { background: ${select}; }
+QToolButton:pressed, QToolButton:checked { background: ${control}; }
+QToolButton:focus { border: 2px solid ${focus}; padding: 1px; }
+
+/* Keyboard focus. QSS has no :focus-visible, so these controls take focus from the Tab key only and a click never shows the ring.
+   11 is Qt::StrongFocus, 15 is Qt::WheelFocus. The ring takes its 2px from the padding, so nothing moves when it appears. */
+QPushButton[focusPolicy="11"], QCheckBox[focusPolicy="11"], QRadioButton[focusPolicy="11"], QGroupBox[focusPolicy="11"], QTabBar[focusPolicy="11"], QComboBox[focusPolicy="15"][editable="false"] { qproperty-focusPolicy: TabFocus; }
+QCheckBox:focus, QRadioButton:focus { outline: 2px solid ${focus}; outline-radius: 4px; }
+QGroupBox:focus { border-color: ${focus}; }
+TransferListFiltersWidgetItem > QCheckBox:focus { text-decoration: underline; }
+
+/* Details panel tabs. The app leaves out these icons on macOS and does not reserve room for them, hence the widths. */
+PropertiesWidget { background: ${base}; }
+PropertiesWidget QPushButton { background: ${raised}; color: ${fg2}; border-radius: 2px; padding: ${tabpad}; margin: ${tabmargin}; font-size: 10px; min-height: 14px; qproperty-iconSize: 16px 16px; }
+PropertiesWidget QPushButton:hover { background: ${select}; color: ${fg}; }
+PropertiesWidget QPushButton:pressed { background: ${control}; color: ${fg}; }
+PropertiesWidget QPushButton:focus { padding: ${tabpadfocus}; }
+PropertiesWidget QPushButton[text="General"] { min-width: 62px; margin-left: 11px; icon: url(:/uitheme/icons/tab-general.svg); }
+PropertiesWidget QPushButton[text="Trackers"] { min-width: 61px; icon: url(:/uitheme/icons/tab-trackers.svg); }
+PropertiesWidget QPushButton[text="Peers"] { min-width: 52px; icon: url(:/uitheme/icons/tab-peers.svg); }
+PropertiesWidget QPushButton[text="HTTP Sources"] { min-width: 91px; icon: url(:/uitheme/icons/tab-http.svg); }
+PropertiesWidget QPushButton[text="Content"] { min-width: 64px; icon: url(:/uitheme/icons/tab-content.svg); }
+PropertiesWidget QPushButton[text="Speed"] { min-width: 56px; margin-right: 10px; icon: url(:/uitheme/icons/tab-speed.svg); }
+PropertiesWidget QScrollArea, PropertiesWidget QScrollArea > QWidget > QWidget { background: ${base}; border: none; }
+
+/* Status bar */
+QStatusBar { background: ${sidebar}; color: ${fg}; min-height: 38px; }
+QStatusBar::item { border: none; }
+QStatusBar QLabel { color: ${fg}; font-size: 11px; padding: 0 0 0 8px; }
+/* The app keeps the speed button pressed while alternative limits are on; the red icon shows that well enough */
+QStatusBar QPushButton, QStatusBar QPushButton:pressed { background: transparent; color: ${fg}; font-size: 11px; padding: 3px 1px; border-radius: 4px; }
+QStatusBar QPushButton:hover { background: ${select}; }
+QStatusBar QPushButton:focus { padding: 1px 4px; }
+QStatusBar .QFrame { color: transparent; border: none; max-width: 0; }
+
+/* Tabs */
+QTabWidget::pane { border: none; background: transparent; }
+QTabWidget::tab-bar { alignment: left; }
+QTabBar { background: transparent; }
+QTabBar::tab { background: transparent; color: ${muted}; border: none; border-radius: 5px; padding: 6px 14px; margin: 3px 2px; }
+QTabBar::tab:hover { background: ${select}; color: ${fg}; }
+QTabBar::tab:selected { background: ${control}; color: ${fg}; }
+QTabBar::tab:focus { border: 2px solid ${focus}; padding: 4px 12px; }
+QTabBar::tab:disabled { color: ${disabled}; }
+
+/* Inputs */
+QLineEdit, QTextEdit, QPlainTextEdit, QTextBrowser, QAbstractSpinBox { background: ${field}; color: ${fg}; border: 1px solid ${separator}; border-radius: 5px; padding: 4px 6px; selection-background-color: ${accent}; selection-color: ${onaccent}; placeholder-text-color: ${muted}; }
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QTextBrowser:focus, QAbstractSpinBox:focus, QComboBox:focus { border-color: ${accent}; }
+QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled, QAbstractSpinBox:disabled, QComboBox:disabled { color: ${disabled}; background: ${window}; }
+QAbstractSpinBox { padding-right: 20px; min-height: 16px; }
+QAbstractSpinBox::up-button, QAbstractSpinBox::down-button { subcontrol-origin: border; width: 18px; border: none; background: transparent; }
+QAbstractSpinBox::up-button { subcontrol-position: top right; }
+QAbstractSpinBox::down-button { subcontrol-position: bottom right; }
+QAbstractSpinBox::up-arrow { image: url(:/uitheme/assets/chevron-up.svg); width: 10px; height: 10px; }
+QAbstractSpinBox::down-arrow { image: url(:/uitheme/assets/chevron-down.svg); width: 10px; height: 10px; }
+QAbstractSpinBox::up-arrow:disabled, QAbstractSpinBox::up-arrow:off { image: url(:/uitheme/assets/chevron-up-disabled.svg); }
+QAbstractSpinBox::down-arrow:disabled, QAbstractSpinBox::down-arrow:off { image: url(:/uitheme/assets/chevron-down-disabled.svg); }
+QComboBox { background: ${field}; color: ${fg}; border: 1px solid ${separator}; border-radius: 5px; padding: 4px 24px 4px 8px; min-height: 16px; }
+QComboBox::drop-down { subcontrol-origin: border; subcontrol-position: center right; width: 22px; border: none; }
+QComboBox::down-arrow { image: url(:/uitheme/assets/chevron-down.svg); width: 12px; height: 12px; }
+QComboBox::down-arrow:disabled { image: url(:/uitheme/assets/chevron-down-disabled.svg); }
+QComboBox QAbstractItemView { background: ${field}; color: ${fg}; border: 1px solid ${separator}; selection-background-color: ${accent}; selection-color: ${onaccent}; }
+
+/* Priority selector in file lists. The minimum width lets it reach over the next column when its own is too narrow for the text. */
+TorrentContentWidget QComboBox { padding: 0 0 0 4px; min-width: 126px; }
+
+/* Check boxes and radio buttons */
+QLabel { background: transparent; }
+QCheckBox, QRadioButton { background: transparent; color: ${fg}; spacing: 7px; min-height: 20px; }
+QCheckBox:disabled, QRadioButton:disabled, QLabel:disabled, QGroupBox:disabled { color: ${disabled}; }
+QCheckBox::indicator, QRadioButton::indicator, QGroupBox::indicator, QAbstractItemView::indicator { width: 14px; height: 14px; }
+QCheckBox::indicator:unchecked, QGroupBox::indicator:unchecked, QAbstractItemView::indicator:unchecked { image: url(:/uitheme/assets/checkbox-unchecked.svg); }
+QCheckBox::indicator:checked, QGroupBox::indicator:checked, QAbstractItemView::indicator:checked { image: url(:/uitheme/assets/checkbox-checked.svg); }
+QCheckBox::indicator:indeterminate, QAbstractItemView::indicator:indeterminate { image: url(:/uitheme/assets/checkbox-partial.svg); }
+QCheckBox::indicator:unchecked:disabled, QGroupBox::indicator:unchecked:disabled, QAbstractItemView::indicator:unchecked:disabled { image: url(:/uitheme/assets/checkbox-unchecked-disabled.svg); }
+QCheckBox::indicator:checked:disabled, QGroupBox::indicator:checked:disabled, QAbstractItemView::indicator:checked:disabled { image: url(:/uitheme/assets/checkbox-checked-disabled.svg); }
+QCheckBox::indicator:indeterminate:disabled, QAbstractItemView::indicator:indeterminate:disabled { image: url(:/uitheme/assets/checkbox-partial-disabled.svg); }
+QRadioButton::indicator:unchecked { image: url(:/uitheme/assets/radio-unchecked.svg); }
+QRadioButton::indicator:checked { image: url(:/uitheme/assets/radio-checked.svg); }
+QRadioButton::indicator:unchecked:disabled { image: url(:/uitheme/assets/radio-unchecked-disabled.svg); }
+QRadioButton::indicator:checked:disabled { image: url(:/uitheme/assets/radio-checked-disabled.svg); }
+
+/* Groups, menus, tooltips */
+QGroupBox { background: transparent; color: ${fg}; border: 1px solid ${separator}; border-radius: 6px; margin-top: 10px; padding: 12px 6px 6px 6px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; left: 10px; padding: 0 4px; background: ${window}; }
+PropertiesWidget QGroupBox::title { background: ${base}; }
+QDialog QScrollArea, QDialog QScrollArea > QWidget > QWidget { background: ${window}; border: none; }
+QMenu { background: ${field}; color: ${fg}; border: 1px solid ${separator}; padding: 5px; }
+QMenu::item, TriStateWidget::item { padding: ${menupad}; border-radius: 4px; }
+QMenu::icon { padding-left: 8px; }
+QMenu::item:selected, TriStateWidget::item:selected { background: ${accent}; color: ${onaccent}; }
+QMenu::item:disabled, TriStateWidget::item:disabled { color: ${disabled}; background: transparent; }
+QMenu::indicator, TriStateWidget::indicator { width: 14px; height: 14px; margin-left: 6px; }
+QMenu::indicator:unchecked, TriStateWidget::indicator:unchecked { image: url(:/uitheme/assets/checkbox-unchecked.svg); }
+QMenu::indicator:checked, TriStateWidget::indicator:checked { image: url(:/uitheme/assets/checkbox-checked.svg); }
+QMenu::indicator:exclusive:unchecked, TriStateWidget::indicator:exclusive:unchecked { image: url(:/uitheme/assets/radio-unchecked.svg); }
+QMenu::indicator:exclusive:checked, TriStateWidget::indicator:exclusive:checked { image: url(:/uitheme/assets/radio-checked.svg); }
+QMenu::separator { height: 1px; background: ${separator}; margin: 5px 8px; }
+QMenuBar { background: ${window}; color: ${fg}; }
+QMenuBar::item { background: transparent; padding: 4px 8px; }
+QMenuBar::item:selected { background: ${control}; }
+QToolTip { background: ${control}; color: ${fg}; border: 1px solid ${separator}; padding: 4px 6px; }

@@ -1,0 +1,21 @@
+{
+  "colors": {
+    "Palette.Window": "${window}", "Palette.WindowText": "${fg}", "Palette.Base": "${base}", "Palette.AlternateBase": "${hover}",
+    "Palette.Text": "${fg}", "Palette.ToolTipBase": "${control}", "Palette.ToolTipText": "${fg}", "Palette.BrightText": "${red}",
+    "Palette.Highlight": "${highlight}", "Palette.HighlightedText": "${onhighlight}", "Palette.Button": "${raised}", "Palette.ButtonText": "${fg}",
+    "Palette.Link": "${link}", "Palette.LinkVisited": "${link}", "Palette.Light": "${control}", "Palette.Midlight": "${select}",
+    "Palette.Mid": "${separator}", "Palette.Dark": "${separator}", "Palette.Shadow": "${base}",
+    "Palette.WindowTextDisabled": "${disabled}", "Palette.TextDisabled": "${disabled}", "Palette.ToolTipTextDisabled": "${disabled}",
+    "Palette.BrightTextDisabled": "${disabled}", "Palette.HighlightedTextDisabled": "${disabled}", "Palette.ButtonTextDisabled": "${disabled}",
+    "Log.TimeStamp": "${muted}", "Log.Normal": "${fg}", "Log.Info": "${link}", "Log.Warning": "${rowchecking}", "Log.Critical": "${rowerror}", "Log.BannedPeer": "${rowerror}",
+    "RSS.ReadArticle": "${muted}", "RSS.UnreadArticle": "${link}",
+    "TransferList.Downloading": "${rowdownload}", "TransferList.ForcedDownloading": "${rowdownload}",
+    "TransferList.DownloadingMetadata": "${rowdownload}", "TransferList.ForcedDownloadingMetadata": "${rowdownload}",
+    "TransferList.StalledDownloading": "${rowstalleddl}", "TransferList.Uploading": "${rowupload}", "TransferList.ForcedUploading": "${rowupload}",
+    "TransferList.StalledUploading": "${rowstalledup}", "TransferList.QueuedDownloading": "${rowqueued}", "TransferList.QueuedUploading": "${rowqueued}",
+    "TransferList.CheckingDownloading": "${rowchecking}", "TransferList.CheckingUploading": "${rowchecking}", "TransferList.CheckingResumeData": "${rowchecking}", "TransferList.Moving": "${rowchecking}",
+    "TransferList.StoppedDownloading": "${rowstopped}", "TransferList.StoppedUploading": "${rowdone}",
+    "TransferList.MissingFiles": "${rowerror}", "TransferList.Error": "${rowerror}",
+    "PiecesBar.Border": "${separator}", "PiecesBar.Piece": "${accent}", "PiecesBar.PartialPiece": "${barend}", "PiecesBar.MissingPiece": "${track}"
+  }
+}

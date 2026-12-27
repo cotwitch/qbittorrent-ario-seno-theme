@@ -1,0 +1,12 @@
+{
+  "window": "#f3f3f4", "sidebar": "#f3f3f4", "base": "#ffffff", "alternate": "#f8f8f9", "raised": "#f0f0f2",
+  "field": "#ffffff", "control": "#e2e2e5", "controlhover": "#d6d6da", "select": "#dcdce0", "hover": "#f5f5f7",
+  "sidehover": "#e8e8eb", "separator": "#d4d4d8", "shadow": "0.12", "shadowbase": "#e0e0e0", "track": "#e6e6e9", "scroll": "#c4c4c9", "scrollhover": "#a2a2a8",
+  "fg": "#1f1f1f", "fg2": "#55555a", "muted": "#6b6b70", "disabled": "#929298", "checkborder": "#a8a8ae",
+  "accent": "#2f8f4b", "focus": "#1d6f38", "accenthover": "#287d41", "onaccent": "#ffffff", "highlight": "#d9d9de", "onhighlight": "#1f1f1f", "link": "#0f78a6",
+  "barstart": "#7fd296", "barend": "#dcd27a", "bardimstart": "#cfe3d4", "bardimend": "#e6e2c4",
+  "green": "#28a745", "greendim": "#5b8766", "blue": "#1e9fd0", "bluedim": "#5a8294",
+  "yellow": "#e6ac00", "orange": "#ee8100", "red": "#e0271d", "pink": "#e8174a",
+  "rowdownload": "#0b5a22", "rowupload": "#084c74", "rowstalleddl": "#2f5138", "rowstalledup": "#2f4b59",
+  "rowqueued": "#554a10", "rowchecking": "#7d3f00", "rowstopped": "#919197", "rowdone": "#808086", "rowerror": "#a5130c"
+}
