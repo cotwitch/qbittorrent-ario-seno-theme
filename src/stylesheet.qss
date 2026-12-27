@@ -28,6 +28,8 @@ QToolBar QToolButton::right-arrow { image: url(:/uitheme/icons/toolbar-start.svg
 QToolBar::separator { background: ${separator}; width: 1px; margin: 0 8px; }
 /* On macOS the app replaces separators with 16px spacer widgets */
 QToolBar > .QWidget[minimumWidth="16"] { min-height: 38px; border-right: 1px solid ${separator}; margin-right: 5px; }
+/* qBittorrent 5.3 uses 1px lines there instead. This gives them the look and the space of the spacers above. */
+QToolBar > .QWidget[maximumWidth="1"] { qproperty-autoFillBackground: false; min-width: 9px; max-width: 9px; min-height: 38px; border-right: 1px solid ${separator}; margin-right: 5px; }
 QToolBar > .QWidget[minimumWidth="8"] { min-width: 0; max-width: 0; }
 
 QToolBar QLineEdit { background: ${control}; color: ${fg}; border: 1px solid ${control}; border-radius: 6px; padding: 4px 8px; min-width: 151px; max-width: 151px; placeholder-text-color: ${fg2}; }
@@ -120,6 +122,8 @@ QPushButton:default:hover { background: ${accenthover}; }
 QPushButton:disabled { background: ${field}; color: ${disabled}; }
 QPushButton:focus { border: 2px solid ${focus}; padding: 3px 12px; }
 QPushButton:default:focus { border-color: ${fg}; }
+/* On Linux dialog buttons would otherwise get the icons of the desktop, which macOS and Windows leave out */
+QDialogButtonBox { dialogbuttonbox-buttons-have-icons: 0; }
 QPushButton::menu-indicator { image: url(:/uitheme/assets/chevron-down.svg); width: 12px; height: 12px; subcontrol-position: right center; right: 4px; }
 QToolButton { background: transparent; color: ${fg}; border: none; border-radius: 4px; padding: 3px; }
 QToolButton:hover { background: ${select}; }

@@ -4,7 +4,7 @@ Everything an agent needs to continue this project. It describes the current sta
 
 ## Project
 
-**Ario Seno theme for qBittorrent**, repository [cotwitch/qbittorrent-ario-seno-theme](https://github.com/cotwitch/qbittorrent-ario-seno-theme): UI themes for the desktop app **qBittorrent 5.2** (Qt 6). The supported target is qBittorrent 5.2 with Qt 6 on macOS, app language English.
+**Ario Seno theme for qBittorrent**, repository [cotwitch/qbittorrent-ario-seno-theme](https://github.com/cotwitch/qbittorrent-ario-seno-theme): UI themes for the desktop app **qBittorrent 5.2 and 5.3** (Qt 6). The supported targets are qBittorrent 5.2 and 5.3 with Qt 6 on macOS, Linux and Windows, app language English. The themes are developed on macOS and were also checked in a standard Linux build (Qt 6.10, Fusion style). Windows 11 was checked with qBittorrent 5.3.2 and the black theme (main window and Options). On Linux and Windows the app's Style setting should be Fusion, the default on Windows. On Linux the default is System, and other styles are not tested.
 
 There are four separate themes, built from one stylesheet:
 
@@ -85,7 +85,7 @@ There are four separate themes, built from one stylesheet:
 
 - **Sources:** git.
 - **Build:** Python 3.9 or newer on any system. Only the standard library is used, no pip or brew packages. If `python3` is missing on macOS, `xcode-select --install` provides it together with git.
-- **Preview:** macOS and qBittorrent 5.2 in `/Applications/qbittorrent.app`, in addition to Python. The path is set in `tools/preview.sh`.
+- **Preview:** macOS and qBittorrent 5.2 or 5.3 in `/Applications/qbittorrent.app`, in addition to Python. The path is set in `tools/preview.sh`.
 - Selecting a ready theme from `dist/` needs none of this.
 
 ## Build and preview
@@ -104,9 +104,9 @@ There are four separate themes, built from one stylesheet:
 
 ### Testing on Linux
 
-This is an optional test aid. The modified qBittorrent build described here serves only for screenshots, is not part of the project and is never shipped.
+To check the themes for Linux itself, use an unmodified qBittorrent build with the Fusion style. The modified build described below is only for imitating macOS. It is an optional test aid for screenshots, is not part of the project and is never shipped.
 
-If the app window cannot be captured on the Mac, a Linux container with a virtual screen (Xvfb, `xdotool`, a screenshot tool) works well for visual checks. Build qBittorrent from the `v5_2_x` source against Qt 6.10 and use the Fusion style. Turn the macOS branches on by hand (`Q_OS_MACOS`) in `src/gui/mainwindow.cpp` (toolbar spacers) and `src/gui/properties/proptabbar.cpp` (tab buttons without icons), and force the lock action visible. Fonts, default icon sizes and focus on click still differ from macOS, so the final check belongs on the Mac.
+If the app window cannot be captured on the Mac, a Linux container with a virtual screen (Xvfb, `xdotool`, a screenshot tool) works well for visual checks. Build qBittorrent from the `v5_2_x` or `v5_3_x` source against Qt 6.10 and use the Fusion style. Turn the macOS branches on by hand (`Q_OS_MACOS`) in `src/gui/mainwindow.cpp` (toolbar separators) and `src/gui/properties/proptabbar.cpp` (tab buttons without icons), and force the lock action visible. Fonts, default icon sizes and focus on click still differ from macOS, so the final check belongs on the Mac.
 
 ## Releases
 
@@ -144,7 +144,7 @@ At the end, compare all four side by side and look for private data. If the way 
 - The stylesheet and the palette are read once at startup. They cannot follow a live switch between light and dark in the system, which is why the themes are separate.
 - `config.json` could hold separate `colors.light` and `colors.dark`, but a theme has only one stylesheet, so that is not enough for an automatic theme.
 
-Useful source: <https://github.com/qbittorrent/qBittorrent/tree/v5_2_x>, mainly `src/gui/uithememanager.cpp`, `mainwindow.cpp`, `transferlistfilterswidget*.cpp`, `progressbarpainter.cpp`, `properties/proptabbar.cpp`. For stylesheet behaviour see `qstylesheetstyle.cpp` in Qt's `qtbase`.
+Useful source: <https://github.com/qbittorrent/qBittorrent/tree/v5_2_x> and <https://github.com/qbittorrent/qBittorrent/tree/v5_3_x>, mainly `src/gui/uithememanager.cpp`, `mainwindow.cpp`, `transferlistfilterswidget*.cpp`, `progressbarpainter.cpp`, `properties/proptabbar.cpp`. For stylesheet behaviour see `qstylesheetstyle.cpp` in Qt's `qtbase`.
 
 ## Design decisions
 
@@ -173,17 +173,18 @@ These look odd but are needed. Read this before you simplify them.
   - `stopped`: the "Stopped" filter and stopped torrents in the list
   - `downloading`: the "Downloading" filter, downloading torrents and the download speed in the status bar
   - `upload`: the "Seeding" filter, seeding torrents and the upload speed in the status bar
+  - `directory`: toolbar Open Destination Folder (new in 5.3), the Content tab outside English on Windows and Linux, context menus, RSS folders
 - **White Start button:** the shared icon is red. The button is turned into an arrow button (`qproperty-arrowType`) and `::right-arrow` paints `toolbar-start.svg` over the red icon. Both files share one shape, and the 1 px outline of `toolbar-start.svg` hides the red edge. Change the shape in both. `qproperty-icon` does not work, because the app sets the icon again.
 - **Lock button** is matched with `[popupMode="1"]`. `::menu-button` needs a real width, otherwise its menu cannot be clicked.
 - **Overflow arrow** at the end of the toolbar is `#qt_toolbar_ext_button`, a button that Qt creates itself.
 - **Toolbar icon size** is set with `qproperty-iconSize`. macOS would otherwise use 32 px. Qt adds 3 px to a tool button's content, hence the uneven padding. Do not set a minimum width on the buttons: the toolbar would shrink them and cut the labels.
 - **Toolbar left margin:** the toolbar layout takes its margin from the left padding of `QToolBar`, so a larger left padding also makes the toolbar taller. The first button has a `margin-left` instead, matched by its English tooltip (`Add Torrent File`).
-- **Toolbar separators:** on macOS the app replaces them with plain 16 px wide widgets, matched by `QToolBar > .QWidget[minimumWidth="16"]`.
+- **Toolbar separators:** on macOS the app replaces them with plain widgets. In 5.2 they are 16 px wide spacers, matched by `QToolBar > .QWidget[minimumWidth="16"]`. In 5.3 they are 1 px lines, matched by `QToolBar > .QWidget[maximumWidth="1"]` and given the look and space of the spacers.
 - **Bottom tab buttons:** on macOS the app gives them no icon and reserves no space for one. The stylesheet matches them by text (`QPushButton[text="General"]`) and sets icon and width.
 - **Side panel and bottom tab icons** need `qproperty-iconSize`. The app sets the size itself, so `icon-size` is ignored.
 - **Space below side panel lists:** the app adds half a row below each list. The top padding of the list (`sidetop`) takes from it. In the status list `max-height` (`statusmax`) removes it completely. It must equal 14 rows plus `sidetop`, so update it when the row height or the number of status filters changes, otherwise the last filters are cut off.
 - **Status bar speed button:** the app keeps it pressed while alternative speed limits are on, so its pressed state has no background. The red icon shows the state.
-- **English only:** the bottom tab icons, the white Start icon and the margin of the first toolbar button depend on English texts. In another language the tabs have no icons, Start is red and the toolbar starts closer to the window edge.
+- **English only:** the bottom tab icons, the white Start icon and the margin of the first toolbar button depend on English texts. In another language Start is red, the toolbar starts closer to the window edge, and on macOS the tabs have no icons. On Windows and Linux the tabs then show the app's own icon ids, so they have icons in every language and only a few of them differ.
 - **Focus ring:** Qt stylesheets have no `:focus-visible`. Controls that accept focus on click get `qproperty-focusPolicy: TabFocus`, so `:focus` can only come from the keyboard. Editable combo boxes are left out because they need the click. The ring takes its 2 px from the padding, so keep each `:focus` padding 2 px smaller than the normal one (`tabpad` and `tabpadfocus` belong together).
 - **Property selectors** are evaluated when a widget is first styled, not again when the property changes later.
 - **Progress bars in lists** are painted through a `QProgressBar` without a parent. That is why `QWidget QProgressBar` resets the margin for ordinary ones.
@@ -204,7 +205,14 @@ These look odd but are needed. Read this before you simplify them.
 - Separators in the status bar and between panels are not visible. The panels can still be resized.
 - The shadow of the side panel over the status bar, which the design shows, is missing. The status bar is one widget and cannot follow the width of the panel.
 - The sliders in the speed limit dialog have no styling of their own and use the look of the system style.
+- With the Fusion style (Windows, Linux) the current row in lists gets a thin frame and a slight gradient. Qt draws this focus frame without telling the stylesheet the widget, so a theme cannot remove it. It shows most in the light themes.
 - Not every dialog has been checked. The search results tab and the execution log are among those not checked.
+
+### Differences on Linux and Windows
+
+- The app keeps real toolbar separators and its own tab icons there. The stylesheet covers both cases.
+- The lock button is shown only when the tray icon is active.
+- Fractional scaling at 125 % and 150 % was checked on Linux.
 
 ### Remaining differences from the design
 
@@ -219,3 +227,8 @@ Sizes are in points, measured on macOS in the dark normal theme.
 - The corner under the toolbar at the top right. A small dot of a slightly different shade may still be visible there.
 - That the app's Color scheme setting changes the title bar to match the theme.
 - The light and condensed themes with the current sizes.
+- qBittorrent 5.3, mainly the toolbar separators. The rules for it were checked only in a Linux build.
+
+### Not confirmed on Windows
+
+- The light and condensed themes, and everything outside the main window and Options.
